@@ -1,0 +1,328 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user onboarding metrics, calorie/macro goals, timezone, and theme preference. Strictly owner-private.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "age": {
+          "type": "number"
+        },
+        "sex": {
+          "type": "string",
+          "enum": ["male", "female", "other"]
+        },
+        "heightCm": {
+          "type": "number"
+        },
+        "currentWeightKg": {
+          "type": "number"
+        },
+        "targetWeightKg": {
+          "type": "number"
+        },
+        "activityLevel": {
+          "type": "string",
+          "enum": ["sedentary", "light", "moderate", "active", "very_active"]
+        },
+        "dailyCalorieGoal": {
+          "type": "number"
+        },
+        "calorieGoalMode": {
+          "type": "string",
+          "enum": ["auto", "custom"]
+        },
+        "proteinGoalG": {
+          "type": "number"
+        },
+        "carbsGoalG": {
+          "type": "number"
+        },
+        "fatGoalG": {
+          "type": "number"
+        },
+        "waterGoalMl": {
+          "type": "number"
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "onboardingComplete": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "email",
+        "displayName",
+        "age",
+        "sex",
+        "heightCm",
+        "currentWeightKg",
+        "targetWeightKg",
+        "activityLevel",
+        "dailyCalorieGoal",
+        "calorieGoalMode",
+        "proteinGoalG",
+        "carbsGoalG",
+        "fatGoalG",
+        "waterGoalMl",
+        "timezone",
+        "onboardingComplete",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MealLog": {
+      "title": "MealLog",
+      "description": "Logged meal with deterministically calculated nutrition totals derived from structured items.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dateKey": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "maxLength": 10
+        },
+        "mealType": {
+          "type": "string",
+          "enum": ["breakfast", "lunch", "dinner", "snack"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "source": {
+          "type": "string",
+          "enum": ["ai", "quick", "manual"]
+        },
+        "rawInput": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded array (1-25) of structured food item records."
+        },
+        "totalCalories": {
+          "type": "number"
+        },
+        "totalProteinG": {
+          "type": "number"
+        },
+        "totalCarbsG": {
+          "type": "number"
+        },
+        "totalFatG": {
+          "type": "number"
+        },
+        "totalFiberG": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "dateKey",
+        "mealType",
+        "title",
+        "source",
+        "rawInput",
+        "items",
+        "totalCalories",
+        "totalProteinG",
+        "totalCarbsG",
+        "totalFatG",
+        "totalFiberG",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkoutLog": {
+      "title": "WorkoutLog",
+      "description": "Logged workout session with MET-based deterministic calorie burn and volume load.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dateKey": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "maxLength": 10
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "category": {
+          "type": "string",
+          "enum": ["strength", "cardio", "mobility", "sports"]
+        },
+        "source": {
+          "type": "string",
+          "enum": ["ai", "manual", "quick"]
+        },
+        "rawInput": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "exercises": {
+          "type": "array",
+          "description": "Bounded array (1-25) of structured exercise entries."
+        },
+        "totalDurationMin": {
+          "type": "number"
+        },
+        "totalCaloriesBurned": {
+          "type": "number"
+        },
+        "totalVolumeKg": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "dateKey",
+        "title",
+        "category",
+        "source",
+        "rawInput",
+        "exercises",
+        "totalDurationMin",
+        "totalCaloriesBurned",
+        "totalVolumeKg",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WeightEntry": {
+      "title": "WeightEntry",
+      "description": "Daily body weight check-in record for trend visualization.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dateKey": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "maxLength": 10
+        },
+        "weightKg": {
+          "type": "number"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "dateKey", "weightKg", "note", "createdAt", "updatedAt"]
+    },
+    "WaterLog": {
+      "title": "WaterLog",
+      "description": "Daily hydration intake keyed by YYYY-MM-DD in the user's preferred timezone.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dateKey": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "maxLength": 10
+        },
+        "ml": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "dateKey", "ml", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile, biometric onboarding values, calorie/macro goals, and timezone."
+    },
+    "/users/{userId}/meals/{mealId}": {
+      "schema": { "$ref": "#/entities/MealLog" },
+      "description": "User meal logs with deterministically calculated nutrition totals."
+    },
+    "/users/{userId}/workouts/{workoutId}": {
+      "schema": { "$ref": "#/entities/WorkoutLog" },
+      "description": "User workout logs with deterministic MET calorie burn and strength volume."
+    },
+    "/users/{userId}/weights/{weightId}": {
+      "schema": { "$ref": "#/entities/WeightEntry" },
+      "description": "User body weight check-ins keyed by YYYY-MM-DD."
+    },
+    "/users/{userId}/water/{dateKey}": {
+      "schema": { "$ref": "#/entities/WaterLog" },
+      "description": "User daily hydration log keyed by YYYY-MM-DD."
+    }
+  }
+}
